@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>School Web Application</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f2f2f2;
+}
+
+header{
+background:#003366;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+nav{
+background:#0055aa;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+section{
+padding:20px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+box-shadow:0 0 10px gray;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid gray;
+border-radius:5px;
+}
+
+button{
+background:#28a745;
+color:white;
+padding:10px;
+border:none;
+width:100%;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#218838;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table,th,td{
+border:1px solid gray;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>School Web Application</h1>
+<p>Online Student Registration System</p>
+</header>
+
+<nav>
+<a href="#" onclick="showHome()">Home</a>
+<a href="#" onclick="showRegister()">Register Student</a>
+<a href="#" onclick="showAdmin()">Admin</a>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+<div class="container">
+<h2>Welcome</h2>
+<p>This system allows students to register online without visiting the school.</p>
+</div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="hidden">
+
+<div class="container">
+
+<h2>Student Registration</h2>
+
+<form onsubmit="saveStudent(event)">
+
+<input type="text" id="name" placeholder="Student Name" required>
+
+<input type="text" id="surname" placeholder="Surname" required>
+
+<input type="number" id="age" placeholder="Age" required>
+
+<select id="grade" required>
+<option value="">Select Grade</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+
+<input type="text" id="parent" placeholder="Parent Phone Number" required>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="hidden">
+
+<div class="container">
+
+<h2>Admin Login</h2>
+
+<input type="password" id="adminpass" placeholder="Enter Password">
+
+<button onclick="login()">Login</button>
+
+<div id="dashboard" class="hidden">
+
+<h3>Registered Students</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Surname</th>
+<th>Age</th>
+<th>Grade</th>
+<th>Parent</th>
+</tr>
+</thead>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function showHome(){
+document.getElementById("home").style.display="block"
+document.getElementById("register").style.display="none"
+document.getElementById("admin").style.display="none"
+}
+
+function showRegister(){
+document.getElementById("home").style.display="none"
+document.getElementById("register").style.display="block"
+document.getElementById("admin").style.display="none"
+}
+
+function showAdmin(){
+document.getElementById("home").style.display="none"
+document.getElementById("register").style.display="none"
+document.getElementById("admin").style.display="block"
+}
+
+function saveStudent(event){
+
+event.preventDefault()
+
+let name=document.getElementById("name").value
+let surname=document.getElementById("surname").value
+let age=document.getElementById("age").value
+let grade=document.getElementById("grade").value
+let parent=document.getElementById("parent").value
+
+let students=JSON.parse(localStorage.getItem("students"))||[]
+
+students.push({name,surname,age,grade,parent})
+
+localStorage.setItem("students",JSON.stringify(students))
+
+alert("Student Registered Successfully")
+
+document.querySelector("form").reset()
+
+}
+
+function login(){
+
+let password=document.getElementById("adminpass").value
+
+if(password=="1234"){
+
+document.getElementById("dashboard").style.display="block"
+
+loadStudents()
+
+}else{
+
+alert("Wrong Password")
+
+}
+
+}
+
+function loadStudents(){
+
+let students=JSON.parse(localStorage.getItem("students"))||[]
+
+let table=document.getElementById("studentTable")
+
+table.innerHTML=""
+
+students.forEach(s=>{
+
+table.innerHTML+=`
+
+<tr>
+<td>${s.name}</td>
+<td>${s.surname}</td>
+<td>${s.age}</td>
+<td>${s.grade}</td>
+<td>${s.parent}</td>
+</tr>
+
+`
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
